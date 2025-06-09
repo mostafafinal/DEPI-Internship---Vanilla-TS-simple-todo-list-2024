@@ -1,0 +1,282 @@
+/* Start Globals */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  container: body / inline-size;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: rgb(233 221 255);
+  color: white;
+}
+
+button {
+  color: inherit;
+}
+/* End Globals */
+
+/* Start Containers */
+.container {
+  width: 80%;
+  height: 600px;
+  margin: 25px auto;
+  background-color: rgb(214 190 255);
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+@container body (max-width: 47.9375em) {
+  .container {
+    flex-direction: column;
+  }
+}
+
+.todoContainer,
+.completeTodoContainer {
+  width: 50%;
+  height: inherit;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 1px 2px 5px 1px rgb(78, 63, 63);
+  margin: 5px;
+  border-radius: 5px;
+}
+
+.todoContainer {
+  background-color: rgba(94, 94, 231, 0.452);
+}
+
+.completeTodoContainer {
+  background-color: rgb(167 117 255);
+}
+/* End Containers */
+
+/* Start Todo Item Container */
+.todoTitle {
+  width: 100%;
+  height: 135px;
+  display: flex;
+  justify-content: baseline;
+  align-items: center;
+}
+
+.todo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: rgb(112 63 199);
+}
+
+.myForm {
+  width: 98%;
+  height: 30px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  margin: 5px 5px 8px;
+  .enterTodo {
+    width: 60%;
+    padding: 5px 0 5px 10px;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    background-color: rgb(230 216 255);
+  }
+}
+
+.addTodo {
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(97, 97, 228);
+  transition: background-color 0.3s ease-in;
+  gap: 0.2rem;
+  width: 15%;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  font-size: clamp(0.5rem, 0.1rem + 1vw, 1rem);
+  &:hover {
+    background-color: rgb(112 63 199);
+  }
+}
+@container body (max-width: 47.9375em) {
+  .addTodo {
+    flex-direction: column;
+  }
+}
+
+.enterTodo,
+.addTodo {
+  height: 30px;
+  outline: none;
+  border: none;
+  box-shadow: 1px 2px 5px 1px rgb(154, 105, 238);
+}
+.todoItem:hover {
+  background-color: rgb(97, 97, 228);
+}
+
+.todoItemContainer {
+  width: 75%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  border-radius: 5px;
+  .todoItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    margin: 2px auto;
+    width: 99%;
+    height: 25px;
+    border-radius: 5px;
+    padding-left: 10px;
+    background-color: rgb(173 137 235);
+    box-shadow: 1px 2px 5px 1px rgb(125, 90, 184);
+    .btnsContainer {
+      display: flex;
+      gap: 0.4rem;
+      .removeTask,
+      .editTask {
+        cursor: pointer;
+        outline: none;
+        border: none;
+        transition: background-color 0.3s ease-in;
+        background-color: rgb(97, 97, 228);
+        font-size: clamp(0.5rem, 0.1rem + 1vw, 1rem);
+        box-shadow: 1px 2px 5px 1px rgb(154, 105, 238);
+        padding: 4px;
+        border-radius: 10px;
+      }
+    }
+  }
+
+  .removeItem {
+    position: absolute;
+    font-size: 0.7rem;
+    font-weight: bold;
+    outline: 1px solid transparent;
+    border: 1px solid transparent;
+    background-color: rgb(167 117 255);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    right: 0.2rem;
+    &:hover {
+      cursor: pointer;
+      background-color: purple;
+      transition: 1s;
+    }
+  }
+}
+
+.throw {
+  width: 75%;
+  height: 25px;
+  border: 1px solid grey;
+  margin: 5px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  background-color: blue;
+  font-weight: bold;
+  font-style: italic;
+}
+.hidebtn {
+  display: none;
+}
+/* End Todo Item Container */
+
+/* Start Complated Items */
+.completedTodoItems {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  margin: 5px auto;
+  width: 80%;
+  border-radius: 5px;
+}
+.completeTodoTitle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(112 63 199);
+  width: 100%;
+  height: 135px;
+  border-radius: 5px;
+  h2 {
+    font-size: clamp(1rem, 0.5rem + 2vw, 2rem);
+  }
+}
+
+.completed {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin: 3px auto;
+  background-color: rgb(112 63 199);
+  width: 99%;
+  height: 25px;
+  border-radius: 5px;
+  padding-left: 10px;
+  box-shadow: 1px 2px 5px 1px rgb(112 63 199);
+}
+/* Start Complated Items */
+
+/* Start Popup Container */
+.popupContainer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 15rem;
+  height: 5rem;
+  background-color: rgb(214 190 255);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  .popupField {
+    width: 60%;
+    padding: 5px 0 5px 10px;
+    border-radius: 5px;
+    background-color: rgb(230 216 255);
+    height: 30px;
+    outline: none;
+    border: none;
+    box-shadow: 1px 2px 5px 1px rgb(154, 105, 238);
+  }
+  .editTask {
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(97, 97, 228);
+    transition: background-color 0.3s ease-in;
+    gap: 0.2rem;
+    width: 15%;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    font-size: clamp(0.5rem, 0.1rem + 1vw, 1rem);
+    height: 30px;
+    outline: none;
+    border: none;
+    box-shadow: 1px 2px 5px 1px rgb(154, 105, 238);
+  }
+}
+/* End Popup Container */

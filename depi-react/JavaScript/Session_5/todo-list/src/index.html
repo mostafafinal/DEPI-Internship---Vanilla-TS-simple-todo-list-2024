@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="todoContainer">
+        <div class="todoTitle">
+          <div class="todo-icon">
+            <i class="fa fa-check"></i>
+          </div>
+        </div>
+        <form class="myForm">
+          <input
+            type="text"
+            name="enterTodo"
+            class="enterTodo"
+            placeholder="Enter To Do" />
+          <button type="button" class="addTodo">
+            <i class="fa fa-plus"></i> ADD
+          </button>
+        </form>
+        <div class="error"></div>
+        <div class="todoItemContainer"></div>
+      </div>
+    </div>
+  </body>
+</html>
